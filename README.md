@@ -1,151 +1,70 @@
 # Media Downloader (Personal)
 
-Розширення Chrome (Manifest V3) для **особистого** завантаження зображень і відео з будь-яких сайтів
-(Pinterest, Pixabay, Pexels, YouTube та інших). Файли качає локальний Python-застосунок через
-**Native Messaging**: прямі файли — самостійно, відео зі сторінок — через **yt-dlp**.
+A Chrome extension (Manifest V3) for the **personal** downloading of images and videos from any website
+(Pinterest, Pixabay, Pexels, YouTube, etc.). Files are downloaded via a local Python application using
+**Native Messaging**: direct file links are handled directly, while videos embedded on pages are processed via **yt-dlp**.
 
-## ⚠️ Юридичне попередження
+## ⚠️ Legal Disclaimer
 
-- Використовуйте лише для **особистих цілей**: власні матеріали, Creative Commons, контент із вільними ліцензіями
-  або той, на який у вас є дозвіл автора.
-- Pinterest — це агрегатор: зображення там належать авторам. Pexels і Pixabay мають власні ліцензії
-  зі своїми обмеженнями — перевіряйте умови конкретного файлу.
-- Завантаження захищеного контенту без дозволу може порушувати закон і правила сайтів. Відповідальність — на користувачеві.
-- **Опублікувати розширення в Chrome Web Store неможливо** (політики магазину). Лише локально: Developer mode → Load unpacked.
+- Use only for **personal purposes**: your own materials, Creative Commons content, content under free licenses,
+or content for which you have obtained permission from the author.
+- Pinterest acts as an aggregator; images hosted there belong to their respective creators. Pexels and Pixabay have their own
+licenses with specific restrictions—please check the terms for each individual file.
+- Downloading protected content without permission may violate the law and website terms of service. The user assumes full responsibility.
+- **This extension cannot be published on the Chrome Web Store** (due to store policies). It can only be used locally: Developer mode → Load unpacked.
 
-## Можливості
+## Features
 
-- **Сканування сторінки:** popup показує всі зображення й відео зі сторінки (мініатюри, розміри), можна вибрати кілька й завантажити.
-- **Максимальна якість:** Pinterest `/236x/` → `/originals/`, Pexels без параметрів стиснення (оригінал),
-  Pixabay `_640` → `_1280` (більше доступно лише після входу на сайті). Якщо краща версія недоступна — береться наступна.
-- **Відео у списку сторінки:** на YouTube (головна, пошук, канали, рекомендації) і серед відеопінів Pinterest розширення знаходить посилання на відео й показує їх картками з позначкою «▶ yt-dlp» (відео поточної сторінки — першим). Вибирайте кілька й качайте одним кліком, якість задається селектором. Для Pinterest це евристика: розмітка сайту змінюється, тож відеопін може не розпізнатись — тоді відкрийте його сторінку й натисніть кнопку yt-dlp.
-- **Відео зі сторінки через yt-dlp** (з вибором якості: best / 1080 / 720 / 480 / mp3) — для YouTube, Pinterest-відео, потокових і blob-відео.
-- **Контекстне меню:** ПКМ на зображенні/відео → «Завантажити…», ПКМ на сторінці або посиланні → «Завантажити відео зі сторінки (yt-dlp)».
-- **Черга:** кілька файлів одночасно (1–5, налаштовується), решта чекає. Кожне завантаження можна **скасувати**; є «Скасувати все».
-- **Історія:** усі завантаження зі статусом, розміром, часом; кнопки «Папка» (показати файл), «Відкрити», «↻ Ще раз», «✕» (видалити із списку).
-- **Налаштування** (⚙ у popup): **своя папка збереження** (кнопка «Огляд…» або шлях вручну), підпапки Images / Videos / Audio,
-  кількість паралельних завантажень, якість відео за замовчуванням, мінімальний розмір зображень у списку.
-
-## Структура
+- **Page Scanning:** The popup displays all images and videos found on the page (including thumbnails and dimensions); you can select multiple items to download.
+- **Maximum Quality:** Automatically retrieves the best available version—for example, converting Pinterest `/236x/` URLs to `/originals/`, fetching original Pexels files (without compression parameters),
+and upgrading Pixabay `_640` versions to `_1280` (higher resolutions are typically only available when logged into the site). If a higher-quality version is unavailable, the next best version is selected. - **Videos on the current page:** On YouTube (homepage, search, channels, recommendations) and among Pinterest video pins, the extension detects video links and displays them as cards marked "▶ yt-dlp" (the video on the current page appears first). Select multiple items and download them with a single click; quality can be set via a selector. For Pinterest, this relies on heuristics—since the site's markup changes, a video pin might occasionally go undetected. In such cases, open the specific video page and click the "yt-dlp" button.
+- **Download videos from the page via yt-dlp** (with quality selection: best / 1080 / 720 / 480 / mp3) — works for YouTube, Pinterest videos, as well as streaming and "blob" videos.
+- **Context menu:** Right-click an image/video → "Download…"; right-click anywhere on a page or on a link → "Download video from page (yt-dlp)."
+- **Queue:** Download multiple files simultaneously (1–5, configurable), with the rest waiting in the queue. Individual downloads can be **cancelled**, and there is also an "Cancel all" option.
+- **History:** View all downloads, including their status, file size, and timestamp. Options include: "Folder" (locate file), "Open," "↻ Retry," and "✕" (remove from list).
+- **Settings** (⚙ in the popup): Set a **custom save folder** (via "Browse…" or by entering the path manually), organize files into subfolders (Images / Videos / Audio),
+configure the number of simultaneous downloads, set the default video quality, and define the minimum image size for inclusion in the list. ## Structure
 
 ```
 yt-downloader/
 ├── extension/
 │   ├── manifest.json
-│   ├── background.js            # черга завдань, Native Messaging, контекстне меню
-│   ├── shared.js                # спільний код (URL-кандидати, налаштування, запити до хоста)
-│   ├── popup.html/css/js        # сканер сторінки, черга, історія
-│   ├── options.html/css/js      # налаштування
+│   ├── background.js            # task queue, Native Messaging, context menu
+│   ├── shared.js                # shared code (URL candidates, settings, host requests)
+│   ├── popup.html/css/js        # page scanner, queue, history
+│   ├── options.html/css/js      # settings
 │   └── icons/icon128.png
-├── installer/                   # автоінсталятор для Windows (збирається в .exe)
-│   ├── setup.py                 # вікно з вибором профілю Chrome
-│   ├── installer_core.py        # логіка встановлення
-│   ├── build_windows.bat        # збірка MediaDownloaderSetup.exe
+├── installer/                   # auto-installer for Windows (builds into an .exe)
+│   ├── setup.py                 # window for selecting a Chrome profile
+│   ├── installer_core.py        # installation logic
+│   ├── build_windows.bat        # builds MediaDownloaderSetup.exe
 │   └── check_host.py
 ├── native-host/
-│   ├── yt_dlp_host.py           # хост: прямі файли + yt-dlp + службові дії
-│   ├── com.mydomain.ytdlp.json  # ШАБЛОН маніфесту хоста (з плейсхолдерами)
-│   ├── install_host.sh / .ps1   # інсталятори (Linux/macOS, Windows)
+│   ├── yt_dlp_host.py           # host: direct file handling + yt-dlp + utility actions
+│   ├── com.mydomain.ytdlp.json  # host manifest TEMPLATE (with placeholders)
+│   ├── install_host.sh / .ps1   # installers (Linux/macOS, Windows)
 │   └── requirements.txt
 └── README.md
 ```
 
-## Автоінсталятор для Windows (рекомендовано)
+## Auto-installer for Windows (recommended)
 
-`MediaDownloaderSetup.exe` ставить усе, крім одного кроку в самому Chrome:
+`MediaDownloaderSetup.exe` handles everything, leaving only one step to be performed inside Chrome:
 
-| Робить інсталятор | Робите ви |
+| Handled by the installer | Handled by you |
 |---|---|
-| Копіює хост із вбудованим Python і yt-dlp (окремо Python ставити не треба) | У Chrome: **Load unpacked** (один клік + Ctrl+V) |
-| Завантажує ffmpeg і Deno | |
-| Реєструє хост у реєстрі (HKCU, права адміністратора не потрібні) | |
-| Показує список ваших профілів Chrome (email — назва) і відкриває вибраний на `chrome://extensions` | |
-| Копіює шлях до розширення в буфер обміну | |
+| Copies the host, including embedded Python and yt-dlp (no separate Python installation required) | In Chrome: **Load unpacked** (one click + Ctrl+V) |
+| Downloads ffmpeg and Deno | |
+| Registers the host in the registry (HKCU; administrator privileges are not required) | |
+| Displays a list of your Chrome profiles (email — name) and opens the selected one at `chrome://extensions` | |
+| Copies the extension path to the clipboard | |
 
-**Чому не повністю автоматично.** Chrome не дозволяє встановити розширення в профіль без дії користувача: це можливо лише
-через Chrome Web Store (сюди таке розширення не пропустять) або «Load unpacked». Обхідні шляхи (правка внутрішніх файлів профілю,
-політики примусового встановлення) ненадійні на звичайному ПК або небезпечні, тому тут не використовуються.
-ID розширення зафіксовано (поле `key` у `manifest.json`): `cmcaadkeelohgncmnmondfohnleahdbd` — однаковий на будь-якому ПК й у будь-якому профілі,
-тому хост уже налаштований на нього, а копіювати ID не потрібно.
+**Why it isn't fully automated:** Chrome does not allow an extension to be installed in a profile without user action. This can only be done via the Chrome Web Store (where an extension like this would not be approved) or by using the "Load unpacked" option. Workarounds—such as editing internal profile files or enforcing installation via policies—are either unreliable on a standard PC or pose security risks; therefore, they are not used here. The extension ID is fixed (defined by the `key` field in `manifest.json`) as `cmcaadkeelohgncmnmondfohnleahdbd`. Since this ID remains the same across any PC or profile, the host is already configured for it, and there is no need to copy the ID manually.
 
-### Як отримати .exe (один раз, на Windows)
-1. Встановіть Python 3.9+ з python.org (з опцією Add to PATH).
-2. Запустіть `installer\build_windows.bat` (подвійний клік). Збірка триває кілька хвилин.
-3. Готовий файл: `installer\dist\MediaDownloaderSetup.exe` (~100 МБ). Його можна копіювати на інші ПК — Python там не потрібен.
+### How to generate the .exe file (one-time process, on Windows)
+1. Install Python 3.9+ from python.org (ensure the "Add to PATH" option is selected).
+2. Run `installer\build_windows.bat` (double-click). The build process takes a few minutes.
+3. The resulting file will be located at `installer\dist\MediaDownloaderSetup.exe` (~100 MB). You can copy this file to other PCs—Python is not required on the target machines.
 
-### Використання
-1. Запустіть `MediaDownloaderSetup.exe` → виберіть **акаунт (профіль) Chrome** → **Встановити**.
-2. У Chrome, що відкрився: увімкніть «Режим розробника» → «Завантажити розпаковане розширення» → вставте шлях (Ctrl+V).
-3. ⚙ у розширенні → **Перевірити хост**.
-4. Інший акаунт Chrome: запустіть інсталятор ще раз і виберіть інший профіль (хост і файли вдруге не качаються).
-5. Видалення: `MediaDownloaderSetup.exe --uninstall` або кнопка «Видалити» (саме розширення видаліть у `chrome://extensions`).
-
-Файли встановлюються в `%LOCALAPPDATA%\MediaDownloader` (папку можна змінити; не переміщайте її після встановлення).
-
-### Нюанси
-- Windows SmartScreen може показати «Windows protected your PC» для власноруч зібраного exe: «Докладніше» → «Все одно запустити».
-  Деякі антивіруси неправильно реагують на exe, зібрані PyInstaller; для власної збірки це нормально.
-- Для розпакованих розширень Chrome при запуску може показувати попередження про режим розробника — це поведінка Chrome.
-- Оновлення розширення: запустіть інсталятор ще раз і натисніть ⟳ на картці розширення.
-
-## Встановлення вручну (без інсталятора)
-
-1. **Вимоги:** Chrome, Python 3.9+, ffmpeg (для склейки відео+аудіо та mp3), бажано Deno (для YouTube через yt-dlp).
-   Windows: `winget install Python.Python.3.12 Gyan.FFmpeg DenoLand.Deno` — з **звичайного** (не адмін) PowerShell.
-2. `chrome://extensions` → **Developer mode** → **Load unpacked** → папка `extension/`. ID розширення фіксований: `cmcaadkeelohgncmnmondfohnleahdbd` (перевірте, що він збігається).
-3. Native-хост:
-   - Linux/macOS: `cd native-host && ./install_host.sh`
-   - Windows: `cd native-host` і
-     `powershell -ExecutionPolicy Bypass -File .\install_host.ps1`
-4. Повністю перезапустіть Chrome.
-5. Відкрийте ⚙ **Налаштування** → оберіть папку збереження → **Перевірити хост**.
-
-> ID більше не залежить від шляху до папки (його задає ключ у `manifest.json`), тож `extension/` можна переміщати.
-
-## Оновлення з версії 1.x (вже встановлено)
-
-1. Замініть вміст папки `extension/` новими файлами й натисніть ⟳ на картці розширення в `chrome://extensions`. **Увага:** у цій версії ID змінився на фіксований (`cmcaadkeelohgncmnmondfohnleahdbd`), тож після ⟳ **один раз перезапустіть інсталятор хоста** (`install_host.ps1` / `install_host.sh` — тепер без аргументів), інакше Chrome напише «Access … is forbidden».
-2. Замініть `native-host/yt_dlp_host.py` новою версією.
-3. У ⚙ Налаштуваннях натисніть **Перевірити хост** — має показати версію 2.0.0.
-
-Стара правка `DOWNLOAD_DIR` у `yt_dlp_host.py` більше не потрібна: папка тепер задається в налаштуваннях розширення
-(порожньо = стандартна папка Downloads).
-
-## Користування
-
-- **Зображення:** відкрийте сторінку (Pinterest, Pexels, Pixabay…) → іконка розширення → клацніть мініатюри → **Завантажити вибрані**.
-  На сайтах із ледачим завантаженням спершу прокрутіть сторінку, щоб зображення з'явились, і відкрийте popup знову.
-  Маленькі зображення (іконки) приховано; «показати малі» або поріг у налаштуваннях змінюють це.
-- **Одне зображення:** ПКМ → «Завантажити зображення».
-- **Відео:** кнопка **Відео зі сторінки (yt-dlp)** у popup (оберіть якість) або ПКМ → «Завантажити відео…».
-- **Черга/скасування:** вкладка «Завантаження» (✕ — скасувати, «Скасувати все»). Скасоване завантаження видаляє свій частковий файл.
-- **Історія:** вкладка «Історія».
-
-## Обмеження
-
-- Контент за логіном (приватні дошки, закриті сторінки) недоступний: хост не використовує cookies браузера.
-- Потокове відео із захистом DRM не завантажується.
-- Підтримка сайтів для відео залежить від yt-dlp (`.venv/bin/pip install -U yt-dlp`, Windows: `.venv\Scripts\pip install -U yt-dlp`).
-- Pixabay: повна роздільність (понад 1280 px) вимагає входу на сайті — розширення бере найкращу публічну версію.
-- Зберігаються лише зображення, відео й аудіо (виконувані та інші типи файлів хост відхиляє).
-
-## Troubleshooting
-
-| Симптом | Рішення |
-|---|---|
-| `Specified native messaging host not found.` | Запустіть інсталятор (крок 3), перезапустіть Chrome. |
-| `Access to the specified native messaging host is forbidden.` | ID у `allowed_origins` не збігається з ID розширення — запустіть інсталятор з актуальним ID. |
-| `Native host has exited.` | Подивіться лог `~/.yt-dlp-host.log` (Windows: `%USERPROFILE%\.yt-dlp-host.log`). |
-| «Огляд…» нічого не відкриває | Не встановлено tkinter (Linux: `sudo apt install python3-tk`) — вкажіть шлях вручну й натисніть «Перевірити». |
-| `HTTP 403` для зображення | Сайт блокує завантаження поза сторінкою (hotlink). Відкрийте сторінку з цим зображенням і качайте звідти. |
-| Сервер повернув HTML замість файлу | Потрібен вхід на сайт або посилання тимчасове. |
-| 403 / «unable to extract» для відео | Оновіть yt-dlp (див. вище). Для YouTube встановіть Deno. |
-| `ffmpeg not found` | Встановіть ffmpeg і перезапустіть Chrome. |
-| Файл не там, де очікуєте | Перевірте ⚙ → «Папка для збереження» (кнопка «Перевірити» покаже фактичний шлях); дивіться вкладку «Історія» → «Папка». |
-| PowerShell не виконує скрипт | `powershell -ExecutionPolicy Bypass -File .\install_host.ps1 -ExtensionId <ID>` |
-
-## Видалення
-
-- Linux/macOS: видаліть `com.mydomain.ytdlp.json` з `NativeMessagingHosts/` і `native-host/.venv`.
-- Windows: `Remove-Item -Recurse "HKCU:\Software\Google\Chrome\NativeMessagingHosts\com.mydomain.ytdlp"`.
-- Видаліть розширення на `chrome://extensions`.
+### Usage
+1. Run `MediaDownloaderSetup.
