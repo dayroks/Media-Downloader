@@ -1,0 +1,106 @@
+name: Build MediaDownloader (exe + zip)
+
+# Запуск: вручну (Actions -> Run workflow), при push у main, при PR
+# і при створенні тега виду v1.0.0 (тоді ще й публікується GitHub Release).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write   # потрібно лише для публікації Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: installer/requirements-build.txt
+
+      - name: "[1/4] Встановлення залежностей збірки"
+        working-directory: installer
+        shell: cmd
+        run: |
+          python -m pip install --upgrade pip || exit /b 1
+          python -m pip install -r requirements-build.txt || exit /b 1
+
+      - name: "[2/4] Збірка хоста (yt_dlp_host.exe з вбудованим Python і yt-dlp)"
+        working-directory: installer
+        shell: cmd
+        run: |
+          pyinstaller --noconfirm --clean --onedir --console --name yt_dlp_host ^
+            --distpath build\host_dist --workpath build\work_host --specpath build ^
+            --collect-all yt_dlp --collect-all yt_dlp_ejs --collect-all certifi ^
+            ..\native-host\yt_dlp_host.py || exit /b 1
+
+      - name: "[3/4] Перевірка хоста (ping/pong)"
+        working-directory: installer
+        shell: cmd
+        run: python check_host.py build\host_dist\yt_dlp_host\yt_dlp_host.exe || exit /b 1
+
+      - name: "[4/4] Збірка інсталятора (MediaDownloaderSetup.exe)"
+        working-directory: installer
+        shell: cmd
+        run: |
+          pyinstaller --noconfirm --clean --onefile --noconsole --name MediaDownloaderSetup ^
+            --distpath dist --workpath build\work_setup --specpath build ^
+            --icon "%CD%\..\extension\icons\icon128.png" ^
+            --add-data "%CD%\..\extension;extension" ^
+            --add-data "%CD%\build\host_dist\yt_dlp_host;host" ^
+            setup.py || exit /b 1
+          if not exist dist\MediaDownloaderSetup.exe exit /b 1
+
+      - name: Пакування ZIP (exe + усі потрібні файли)
+        shell: pwsh
+        run: |
+          $root = "MediaDownloader"
+          New-Item -ItemType Directory -Path $root | Out-Null
+
+          # готовий інсталятор
+          Copy-Item installer/dist/MediaDownloaderSetup.exe $root/
+
+          # документація, розширення та хост (на випадок ручного встановлення)
+          Copy-Item README.md $root/
+          Copy-Item extension $root/extension -Recurse
+          Copy-Item native-host $root/native-host -Recurse
+
+          # вихідники інсталятора без результатів збірки
+          Copy-Item installer $root/installer -Recurse
+          foreach ($name in "build", "dist", ".buildenv", "__pycache__") {
+            Remove-Item "$root/installer/$name" -Recurse -Force -ErrorAction SilentlyContinue
+          }
+          Get-ChildItem $root -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
+
+          Compress-Archive -Path $root -DestinationPath MediaDownloader-windows.zip -Force
+          Get-Item MediaDownloader-windows.zip | Select-Object Name, Length
+
+      - name: Артефакт — ZIP-архів
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediaDownloader-windows
+          path: MediaDownloader-windows.zip
+          if-no-files-found: error
+
+      - name: Артефакт — окремий exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediaDownloaderSetup
+          path: installer/dist/MediaDownloaderSetup.exe
+          if-no-files-found: error
+
+      - name: Публікація в GitHub Release (лише для тегів v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            MediaDownloader-windows.zip
+            installer/dist/MediaDownloaderSetup.exe
+          generate_release_notes: true
