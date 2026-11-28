@@ -1,12 +1,14 @@
 name: Build MediaDownloaderSetup.exe
 
 # Запуск: вручну (Actions -> Run workflow), при push у main, при PR
-# і при створенні тега виду v1.0.0 (тоді ще й публікується GitHub Release).
+# і при створенні тега / Release (тоді exe додається в Release).
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["**"]
+  release:
+    types: [published]
   pull_request:
 
 permissions:
@@ -68,8 +70,8 @@ jobs:
           path: installer/dist/MediaDownloaderSetup.exe
           if-no-files-found: error
 
-      - name: Публікація в GitHub Release (лише для тегів v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Публікація exe в GitHub Release (для будь-якого тега)
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: installer/dist/MediaDownloaderSetup.exe
