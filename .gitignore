@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+installer/build/
+installer/dist/
+installer/.buildenv/
+*.spec
