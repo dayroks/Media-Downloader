@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 800" width="700" height="800" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity=".5"/></filter><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6d"/><stop offset="1" stop-color="#d93025"/></linearGradient><linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<g filter="url(#sh)"><rect x="20" y="14" width="660" height="772" rx="12" fill="#0d0f14" stroke="#343a47"/></g>
+<rect x="20" y="14" width="660" height="34" rx="12" fill="#14171d"/><rect x="20" y="34" width="660" height="14" fill="#14171d"/>
+<text x="34" y="36" font-size="12" fill="#8b93a5">Media Downloader — встановлення</text>
+<text x="656" y="37" font-size="13" fill="#8b93a5" text-anchor="middle">✕</text>
+<rect x="20" y="48" width="660" height="3" fill="#d93025"/>
+<rect x="20" y="51" width="660" height="96" fill="#14171d"/><line x1="20" x2="680" y1="147" y2="147" stroke="#2a2f3b"/>
+<rect x="44" y="67" width="64" height="64" rx="14.0" fill="url(#brand)"/><rect x="44" y="67" width="64" height="64" rx="14.0" fill="url(#shine)"/><polygon points="67.0,84.0 67.0,114.0 93.0,99.0" fill="#fff" stroke="#fff" stroke-width="3.0" stroke-linejoin="round"/><circle cx="94.0" cy="117.0" r="12.0" fill="#0d0f14" stroke="#fff" stroke-width="1.5"/><path d="M94.0 112.0 V121.0 M90.0 117.5 L94.0 121.5 L98.0 117.5" stroke="#fff" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="128" y="100" font-size="25" font-weight="800" fill="#e8eaf0">Media Downloader</text>
+<text x="128" y="124" font-size="12.5" fill="#8b93a5">Завантаження зображень і відео з Chrome — встановлення в кілька кліків</text>
+<rect x="44" y="166" width="612" height="96" rx="6" fill="#181b22" stroke="#2a2f3b"/><text x="60" y="190" font-size="10.5" font-weight="700" fill="#8b93a5" letter-spacing=".6">АКАУНТ CHROME</text>
+<rect x="60" y="202" width="580" height="32" rx="4" fill="#20242e" stroke="#2a2f3b"/>
+<text x="72" y="223" font-size="13" fill="#e8eaf0">name@gmail.com — Особистий</text>
+<path d="M618 215 l5 5 l5 -5" stroke="#8b93a5" stroke-width="1.8" fill="none"/>
+<text x="60" y="250" font-size="11.5" fill="#8b93a5">У цей профіль ви підключите розширення (один крок у Chrome).</text>
+<rect x="44" y="274" width="612" height="84" rx="6" fill="#181b22" stroke="#2a2f3b"/><text x="60" y="298" font-size="10.5" font-weight="700" fill="#8b93a5" letter-spacing=".6">ПАПКА ВСТАНОВЛЕННЯ</text>
+<rect x="60" y="310" width="470" height="32" rx="4" fill="#20242e" stroke="#2a2f3b"/>
+<text x="72" y="331" font-size="12.5" fill="#e8eaf0" font-family="'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace">C:\Users\you\AppData\Local\MediaDownloader</text>
+<rect x="546" y="310" width="94" height="32" rx="3" fill="#20242e" stroke="#20242e"/><text x="593.0" y="330.5" font-size="12.5" fill="#e8eaf0" text-anchor="middle" font-weight="400">Змінити…</text>
+<rect x="44" y="370" width="612" height="238" rx="6" fill="#181b22" stroke="#2a2f3b"/><text x="60" y="394" font-size="10.5" font-weight="700" fill="#8b93a5" letter-spacing=".6">КОМПОНЕНТИ</text>
+<rect x="62" y="410" width="22" height="22" fill="#d93025"/><path d="M67 421 l4 4 l6 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="96" y="421" font-size="13.5" fill="#e8eaf0">yt-dlp  (~18 МБ)</text>
+<text x="96" y="439" font-size="11.5" fill="#8b93a5">Свіжа версія, яка сама оновлюється, щоб завантаження не ламались</text>
+<rect x="62" y="458" width="22" height="22" fill="#d93025"/><path d="M67 469 l4 4 l6 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="96" y="469" font-size="13.5" fill="#e8eaf0">ffmpeg  (~200 МБ)</text>
+<text x="96" y="487" font-size="11.5" fill="#8b93a5">Потрібен для склейки відео та перетворення в mp3</text>
+<rect x="62" y="506" width="22" height="22" fill="#d93025"/><path d="M67 517 l4 4 l6 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="96" y="517" font-size="13.5" fill="#e8eaf0">Deno  (~40 МБ)</text>
+<text x="96" y="535" font-size="11.5" fill="#8b93a5">Потрібен yt-dlp для коректної роботи з YouTube</text>
+<rect x="62" y="554" width="22" height="22" fill="#d93025"/><path d="M67 565 l4 4 l6 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="96" y="565" font-size="13.5" fill="#e8eaf0">Відкрити Chrome після встановлення</text>
+<text x="96" y="583" font-size="11.5" fill="#8b93a5">Одразу відкриє chrome://extensions у вибраному профілі</text>
+<text x="44" y="638" font-size="13.5" fill="#e8eaf0">Крок 3 з 4 · завантажую ffmpeg (62%)</text>
+<text x="656" y="638" font-size="13.5" font-weight="700" fill="#8b93a5" text-anchor="end">58%</text>
+<rect x="44" y="650" width="612" height="10" rx="2" fill="#20242e"/>
+<rect x="44" y="650" width="355" height="10" rx="2" fill="#d93025"/>
+<rect x="44" y="680" width="126" height="40" fill="#2a2f3a"/><text x="107" y="705" font-size="13.5" font-weight="700" fill="#8b93a5" text-anchor="middle">Встановити</text>
+<rect x="180" y="680" width="100" height="40" fill="#2a2f3a"/><text x="230" y="705" font-size="13.5" font-weight="700" fill="#8b93a5" text-anchor="middle">Видалити</text>
+<rect x="560" y="680" width="96" height="40" fill="#20242e"/><text x="608" y="705" font-size="13.5" font-weight="700" fill="#e8eaf0" text-anchor="middle">Закрити</text>
+<text x="44" y="744" font-size="12" fill="#8b93a5">▸ Показати деталі</text>
+</svg>
