@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Налаштування — Media Downloader</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Налаштування Media Downloader</h1>
+
+    <section>
+      <h2>Папка для збереження</h2>
+      <div class="row">
+        <input id="dir" type="text" spellcheck="false" placeholder="Порожньо = стандартна папка Downloads">
+        <button id="browse">Огляд…</button>
+        <button id="check">Перевірити</button>
+      </div>
+      <p id="dirStatus" class="hint"></p>
+      <label class="check"><input type="checkbox" id="sortByType"> Розкладати по підпапках: Images / Videos / Audio</label>
+      <p class="hint">Шлях має бути повним, наприклад <code>D:\Media</code> або <code>/home/user/Media</code>.
+        Якщо вікно «Огляд…» не відкривається — впишіть шлях вручну й натисніть «Перевірити» (папку буде створено).</p>
+    </section>
+
+    <section>
+      <h2>Завантаження</h2>
+      <label>Одночасно завантажувати
+        <input type="number" id="maxParallel" min="1" max="5" class="num"> файлів (1–5)</label>
+      <label>Формат за замовчуванням (для відео зі сторінок і за посиланням)
+        <select id="defaultFormat"></select></label>
+      <label>Якість відео за замовчуванням
+        <select id="defaultQuality">
+          <option value="best">best</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select></label>
+      <p class="hint">Для форматів «лише звук» (MP3, M4A, Opus, WAV) якість відео не використовується.</p>
+      <label>Не показувати зображення менші за
+        <input type="number" id="minImageSize" min="0" step="10" class="num"> px (0 — показувати все)</label>
+    </section>
+
+    <section>
+      <h2>yt-dlp</h2>
+      <label class="check"><input type="checkbox" id="autoUpdateYtdlp"> Автоматично оновлювати yt-dlp (раз на добу, коли немає завантажень)</label>
+      <div class="row">
+        <button id="ytdlpUpdate">Оновити зараз</button>
+        <button id="ytdlpInfo">Показати версію</button>
+      </div>
+      <p id="ytdlpStatus" class="hint"></p>
+      <p class="hint">YouTube та інші сайти регулярно змінюються, тому стара версія yt-dlp перестає працювати. Оновлення замінює лише окремий <code>yt-dlp.exe</code> у папці хоста.</p>
+    </section>
+
+    <section>
+      <h2>Зв'язок із хостом</h2>
+      <button id="ping">Перевірити хост</button>
+      <p id="pingStatus" class="hint"></p>
+    </section>
+
+    <p id="saved" class="saved" role="status"></p>
+  </main>
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

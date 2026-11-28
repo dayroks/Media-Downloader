@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Media Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Media Downloader</h1>
+    <button id="settingsBtn" class="icon" title="Налаштування" aria-label="Налаштування">⚙</button>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="page" class="active">Сторінка</button>
+    <button data-tab="link">Посилання</button>
+    <button data-tab="queue">Завантаження <span id="queueBadge" class="badge" hidden></span></button>
+    <button data-tab="history">Історія</button>
+  </nav>
+
+  <section id="tab-page">
+    <p id="pageInfo" class="info">Скануємо сторінку…</p>
+
+    <div class="toolbar" id="gridToolbar" hidden>
+      <button id="selectAll">Вибрати все</button>
+      <button id="selectNone">Зняти</button>
+      <label class="small"><input type="checkbox" id="showSmall"> показати малі</label>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div class="ytdlp">
+      <div class="ytdlp-row">
+        <select id="format" class="fmt" aria-label="Формат"></select>
+        <select id="quality" class="qlt" aria-label="Якість відео" title="Якість відео">
+          <option value="best">best</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+        <button id="ytdlpBtn" title="Завантажити відео зі сторінки, на якій ви зараз">Зі сторінки (yt-dlp)</button>
+      </div>
+      <p id="ytdlpHint" class="hint" hidden></p>
+    </div>
+
+    <div class="footer">
+      <button id="downloadSelected" class="primary" disabled>Завантажити вибрані (0)</button>
+    </div>
+  </section>
+
+  <section id="tab-link" hidden>
+    <p class="info">Вставте посилання на відео, музику чи картинку (YouTube, Pinterest та тисячі інших сайтів). Кілька посилань — по одному в рядку.</p>
+    <div class="linkbox">
+      <textarea id="linkInput" rows="6" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
+      <div class="ytdlp-row">
+        <select id="linkFormat" class="fmt" aria-label="Формат"></select>
+        <select id="linkQuality" class="qlt" aria-label="Якість відео" title="Якість відео">
+          <option value="best">best</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+        <button id="linkClear" title="Очистити поле">Очистити</button>
+      </div>
+      <p class="hint" id="linkHint">MP4 — відео, MP3 — лише звук: його витягують із відео автоматично. Для плейлистів береться одне відео.</p>
+    </div>
+    <div class="footer">
+      <button id="linkBtn" class="primary" disabled>Завантажити (0)</button>
+    </div>
+  </section>
+
+  <section id="tab-queue" hidden>
+    <div class="toolbar"><button id="cancelAll">Скасувати все</button></div>
+    <div id="queueList" class="list"></div>
+  </section>
+
+  <section id="tab-history" hidden>
+    <div class="toolbar"><button id="clearHistory">Очистити історію</button></div>
+    <div id="historyList" class="list"></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
