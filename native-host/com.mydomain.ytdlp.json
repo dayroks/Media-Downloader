@@ -1,0 +1,7 @@
+{
+  "name": "com.mydomain.ytdlp",
+  "description": "YT Downloader native host",
+  "path": "__ABSOLUTE_PATH_TO_HOST_LAUNCHER__",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://__EXTENSION_ID__/"]
+}

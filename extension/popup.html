@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Media Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Media Downloader</h1>
+    <button id="settingsBtn" class="icon" title="Налаштування" aria-label="Налаштування">⚙</button>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="page" class="active">Сторінка</button>
+    <button data-tab="queue">Завантаження <span id="queueBadge" class="badge" hidden></span></button>
+    <button data-tab="history">Історія</button>
+  </nav>
+
+  <section id="tab-page">
+    <p id="pageInfo" class="info">Скануємо сторінку…</p>
+
+    <div class="toolbar" id="gridToolbar" hidden>
+      <button id="selectAll">Вибрати все</button>
+      <button id="selectNone">Зняти</button>
+      <label class="small"><input type="checkbox" id="showSmall"> показати малі</label>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div class="ytdlp">
+      <div class="ytdlp-row">
+        <select id="quality" aria-label="Якість">
+          <option value="best">best</option>
+          <option value="1080">1080</option>
+          <option value="720">720</option>
+          <option value="480">480</option>
+          <option value="audio">audio (mp3)</option>
+        </select>
+        <button id="ytdlpBtn">Відео зі сторінки (yt-dlp)</button>
+      </div>
+      <p id="ytdlpHint" class="hint" hidden></p>
+    </div>
+
+    <div class="footer">
+      <button id="downloadSelected" class="primary" disabled>Завантажити вибрані (0)</button>
+    </div>
+  </section>
+
+  <section id="tab-queue" hidden>
+    <div class="toolbar"><button id="cancelAll">Скасувати все</button></div>
+    <div id="queueList" class="list"></div>
+  </section>
+
+  <section id="tab-history" hidden>
+    <div class="toolbar"><button id="clearHistory">Очистити історію</button></div>
+    <div id="historyList" class="list"></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
