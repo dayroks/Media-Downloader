@@ -1,70 +1,59 @@
 # Media Downloader (Personal)
 
-A Chrome extension (Manifest V3) for the **personal** downloading of images and videos from any website
-(Pinterest, Pixabay, Pexels, YouTube, etc.). Files are downloaded via a local Python application using
-**Native Messaging**: direct file links are handled directly, while videos embedded on pages are processed via **yt-dlp**.
+A Chrome extension (Manifest V3) for **personal** downloading of images and videos from almost any website (Pinterest, Pixabay, Pexels, YouTube and more). Files are downloaded by a small local application via **Chrome Native Messaging**: direct files are fetched natively, and videos from web pages are downloaded with **yt-dlp**.
 
-## ⚠️ Legal Disclaimer
+The project ships with a Windows installer (`MediaDownloaderSetup.exe`) that sets everything up for you, built automatically by GitHub Actions.
 
-- Use only for **personal purposes**: your own materials, Creative Commons content, content under free licenses,
-or content for which you have obtained permission from the author.
-- Pinterest acts as an aggregator; images hosted there belong to their respective creators. Pexels and Pixabay have their own
-licenses with specific restrictions—please check the terms for each individual file.
-- Downloading protected content without permission may violate the law and website terms of service. The user assumes full responsibility.
-- **This extension cannot be published on the Chrome Web Store** (due to store policies). It can only be used locally: Developer mode → Load unpacked.
+---
+
+## ⚠️ Legal notice
+
+- Use this tool for **personal purposes only**: your own content, Creative Commons or freely licensed material, or content you have the author's permission to download.
+- Pinterest is an aggregator: images there belong to their authors. Pexels and Pixabay have their own licenses with their own restrictions, so always check the terms of the specific file.
+- Downloading protected content without permission may violate the law and the terms of the websites. The responsibility is yours.
+- The extension **cannot be published in the Chrome Web Store** (store policies). It is installed locally via *Developer mode → Load unpacked*.
+
+---
 
 ## Features
 
-- **Page Scanning:** The popup displays all images and videos found on the page (including thumbnails and dimensions); you can select multiple items to download.
-- **Maximum Quality:** Automatically retrieves the best available version—for example, converting Pinterest `/236x/` URLs to `/originals/`, fetching original Pexels files (without compression parameters),
-and upgrading Pixabay `_640` versions to `_1280` (higher resolutions are typically only available when logged into the site). If a higher-quality version is unavailable, the next best version is selected. - **Videos on the current page:** On YouTube (homepage, search, channels, recommendations) and among Pinterest video pins, the extension detects video links and displays them as cards marked "▶ yt-dlp" (the video on the current page appears first). Select multiple items and download them with a single click; quality can be set via a selector. For Pinterest, this relies on heuristics—since the site's markup changes, a video pin might occasionally go undetected. In such cases, open the specific video page and click the "yt-dlp" button.
-- **Download videos from the page via yt-dlp** (with quality selection: best / 1080 / 720 / 480 / mp3) — works for YouTube, Pinterest videos, as well as streaming and "blob" videos.
-- **Context menu:** Right-click an image/video → "Download…"; right-click anywhere on a page or on a link → "Download video from page (yt-dlp)."
-- **Queue:** Download multiple files simultaneously (1–5, configurable), with the rest waiting in the queue. Individual downloads can be **cancelled**, and there is also an "Cancel all" option.
-- **History:** View all downloads, including their status, file size, and timestamp. Options include: "Folder" (locate file), "Open," "↻ Retry," and "✕" (remove from list).
-- **Settings** (⚙ in the popup): Set a **custom save folder** (via "Browse…" or by entering the path manually), organize files into subfolders (Images / Videos / Audio),
-configure the number of simultaneous downloads, set the default video quality, and define the minimum image size for inclusion in the list. ## Structure
+- **Page scanner:** the popup lists all images and videos found on the page (thumbnails, sizes). Select several and download them at once.
+- **Maximum quality:** Pinterest `/236x/` → `/originals/`, Pexels without compression parameters (original), Pixabay `_640` → `_1280` (larger sizes require signing in on the site). If a better version is unavailable, the next best one is used.
+- **Videos in the page list:** on YouTube (home, search, channels, recommendations) and among Pinterest video pins, the extension finds video links and shows them as cards marked "▶ yt-dlp" (the current page's video comes first). Select several and download them with one click. For Pinterest this is a heuristic: the site markup changes, so a video pin may not be detected. In that case open its page and press the yt-dlp button.
+- **Video from any page via yt-dlp** with quality selection (best / 1080 / 720 / 480 / mp3): YouTube, Pinterest videos, streaming and blob videos.
+- **Context menu:** right-click an image or video → "Download…"; right-click a page or link → "Download video from page (yt-dlp)".
+- **Queue:** several files at once (1–5, configurable), the rest wait their turn. Every download can be **cancelled**, and there is a "Cancel all" button. A cancelled download deletes its partial file.
+- **History:** all downloads with status, size and time. Buttons: "Folder" (reveal the file), "Open", "↻ Retry", "✕" (remove from the list).
+- **Settings (⚙ in the popup):** custom save folder (browse button or manual path), Images / Videos / Audio subfolders, number of parallel downloads, default video quality, minimum image size shown in the list.
 
-```
-yt-downloader/
-├── extension/
-│   ├── manifest.json
-│   ├── background.js            # task queue, Native Messaging, context menu
-│   ├── shared.js                # shared code (URL candidates, settings, host requests)
-│   ├── popup.html/css/js        # page scanner, queue, history
-│   ├── options.html/css/js      # settings
-│   └── icons/icon128.png
-├── installer/                   # auto-installer for Windows (builds into an .exe)
-│   ├── setup.py                 # window for selecting a Chrome profile
-│   ├── installer_core.py        # installation logic
-│   ├── build_windows.bat        # builds MediaDownloaderSetup.exe
-│   └── check_host.py
-├── native-host/
-│   ├── yt_dlp_host.py           # host: direct file handling + yt-dlp + utility actions
-│   ├── com.mydomain.ytdlp.json  # host manifest TEMPLATE (with placeholders)
-│   ├── install_host.sh / .ps1   # installers (Linux/macOS, Windows)
-│   └── requirements.txt
-└── README.md
-```
+---
 
-## Auto-installer for Windows (recommended)
+## Quick start (Windows, recommended)
 
-`MediaDownloaderSetup.exe` handles everything, leaving only one step to be performed inside Chrome:
+### 1. Download the installer
 
-| Handled by the installer | Handled by you |
-|---|---|
-| Copies the host, including embedded Python and yt-dlp (no separate Python installation required) | In Chrome: **Load unpacked** (one click + Ctrl+V) |
-| Downloads ffmpeg and Deno | |
-| Registers the host in the registry (HKCU; administrator privileges are not required) | |
-| Displays a list of your Chrome profiles (email — name) and opens the selected one at `chrome://extensions` | |
-| Copies the extension path to the clipboard | |
+Open the **[Releases](../../releases)** page of this repository and download **`MediaDownloaderSetup.exe`** from the latest release (Assets section). Python does **not** need to be installed.
 
-**Why it isn't fully automated:** Chrome does not allow an extension to be installed in a profile without user action. This can only be done via the Chrome Web Store (where an extension like this would not be approved) or by using the "Load unpacked" option. Workarounds—such as editing internal profile files or enforcing installation via policies—are either unreliable on a standard PC or pose security risks; therefore, they are not used here. The extension ID is fixed (defined by the `key` field in `manifest.json`) as `cmcaadkeelohgncmnmondfohnleahdbd`. Since this ID remains the same across any PC or profile, the host is already configured for it, and there is no need to copy the ID manually.
+> No release yet? Build it yourself, see [Building the installer](#building-the-installer).
 
-### How to generate the .exe file (one-time process, on Windows)
-1. Install Python 3.9+ from python.org (ensure the "Add to PATH" option is selected).
-2. Run `installer\build_windows.bat` (double-click). The build process takes a few minutes.
-3. The resulting file will be located at `installer\dist\MediaDownloaderSetup.exe` (~100 MB). You can copy this file to other PCs—Python is not required on the target machines.
+### 2. Run the installer
 
-### Usage
-1. Run `MediaDownloaderSetup.
+1. Double-click `MediaDownloaderSetup.exe`.
+2. If Windows SmartScreen shows **"Windows protected your PC"**, click **More info → Run anyway**. This is normal for self-built, unsigned executables.
+3. Choose the **Chrome account (profile)** you want to use the extension in. The list shows your Chrome profiles as "email — name".
+4. Optionally change the installation folder (default: `%LOCALAPPDATA%\MediaDownloader`).
+5. Leave the components checked:
+   - **ffmpeg** (~200 MB): required for merging video + audio and converting to mp3.
+   - **Deno** (~40 MB): required by yt-dlp for reliable YouTube support.
+   - **Open Chrome after installation**: opens `chrome://extensions` in the selected profile.
+6. Click **Install** and wait until the progress bar reaches 100%. The installer:
+   - copies the extension and the host application (it includes its own Python and yt-dlp);
+   - downloads ffmpeg and Deno into the host's `bin` folder;
+   - registers the Native Messaging host in the Windows registry for the current user (`HKCU`, **no administrator rights needed**);
+   - copies the extension folder path to your clipboard.
+
+### 3. Add the extension to Chrome (one manual step)
+
+Chrome does not allow installing an extension into a profile without user action, so this step has to be done once:
+
+1. In the Chrome window that opened (`chrome://extensions`), turn on **Developer mode** (top-right
