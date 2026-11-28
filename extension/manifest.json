@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Media Downloader (Personal)",
+  "version": "2.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4kxG8O7EPnAnPJ7ZWuqebq1dJ4lyNShPAbcSt/h4dEgfXT1Eua/ejJV1DJdTG38+O3UKSDufZbdwcsYt0mUmoAE5fLQtY1w89wqlwWet5n4tiWhgSJE31EixbvGCjajKw4V97pzD9kCmXsesA0u823dbLyixNYV45iMgfQSPg8nF9Ndka81GKc8q5pES31qoe/LbpPhzrXy6K+Rzr/92qpYW04DOIuFak92NNJf54IyAbdq8WMFYVjsgQoutthcZhEOpj/pDVSB/3PElzcK19OY/tkslheUy3XSK4GcfoXSKyi8t0l4ugzl8IRLySMFrFAmFXBywPpOw9YzyQyCKVwIDAQAB",
+  "description": "Особисте розширення: завантаження зображень і відео з будь-яких сайтів через локальний хост (yt-dlp): відео в MP4, звук у MP3, завантаження за посиланням, автооновлення yt-dlp.",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Media Downloader",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="opt.title">Settings — Media Downloader</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1 data-i18n="opt.h1"></h1>
+
+    <section>
+      <h2 data-i18n="opt.langH"></h2>
+      <label><span data-i18n="opt.langLabel"></span>
+        <select id="language"></select></label>
+    </section>
+
+    <section>
+      <h2 data-i18n="opt.dirH"></h2>
+      <div class="row">
+        <input id="dir" type="text" spellcheck="false" data-i18n-placeholder="opt.dirPlaceholder">
+        <button id="browse" data-i18n="opt.browse"></button>
+        <button id="check" data-i18n="opt.check"></button>
+      </div>
+      <p id="dirStatus" class="hint"></p>
+      <label class="check"><input type="checkbox" id="sortByType"> <span data-i18n="opt.sortByType"></span></label>
+      <p class="hint" data-i18n-html="opt.dirHint"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="opt.dlH"></h2>
+      <label><span data-i18n="opt.parallelA"></span>
+        <input type="number" id="maxParallel" min="1" max="5" class="num"> <span data-i18n="opt.parallelB"></span></label>
+      <label><span data-i18n="opt.defaultFormat"></span>
+        <select id="defaultFormat"></select></label>
+      <label><span data-i18n="opt.defaultQuality"></span>
+        <select id="defaultQuality">
+          <option value="best">best</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select></label>
+      <p class="hint" data-i18n="opt.audioHint"></p>
+      <label><span data-i18n="opt.minImageA"></span>
+        <input type="number" id="minImageSize" min="0" step="10" class="num"> <span data-i18n="opt.minImageB"></span></label>
+    </section>
+
+    <section>
+      <h2 data-i18n="opt.ytdlpH"></h2>
+      <label class="check"><input type="checkbox" id="autoUpdateYtdlp"> <span data-i18n="opt.autoUpdate"></span></label>
+      <div class="row">
+        <button id="ytdlpUpdate" data-i18n="opt.updateNow"></button>
+        <button id="ytdlpInfo" data-i18n="opt.showVersion"></button>
+      </div>
+      <p id="ytdlpStatus" class="hint"></p>
+      <p class="hint" data-i18n-html="opt.ytdlpHint"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="opt.hostH"></h2>
+      <button id="ping" data-i18n="opt.pingBtn"></button>
+      <p id="pingStatus" class="hint"></p>
+    </section>
+
+    <p id="saved" class="saved" role="status"></p>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

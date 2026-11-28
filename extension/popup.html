@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Media Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Media Downloader</h1>
+    <button id="settingsBtn" class="icon" data-i18n-title="popup.settings" data-i18n-aria="popup.settings">⚙</button>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="page" class="active" data-i18n="tab.page"></button>
+    <button data-tab="link" data-i18n="tab.link"></button>
+    <button data-tab="queue"><span data-i18n="tab.queue"></span> <span id="queueBadge" class="badge" hidden></span></button>
+    <button data-tab="history" data-i18n="tab.history"></button>
+  </nav>
+
+  <section id="tab-page">
+    <p id="pageInfo" class="info" data-i18n="page.scanning"></p>
+
+    <div class="toolbar" id="gridToolbar" hidden>
+      <button id="selectAll" data-i18n="page.selectAll"></button>
+      <button id="selectNone" data-i18n="page.selectNone"></button>
+      <label class="small"><input type="checkbox" id="showSmall"> <span data-i18n="page.showSmall"></span></label>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div class="ytdlp">
+      <div class="ytdlp-row">
+        <select id="format" class="fmt" data-i18n-aria="page.format"></select>
+        <select id="quality" class="qlt" data-i18n-aria="page.quality" data-i18n-title="page.quality">
+          <option value="best">best</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+        <button id="ytdlpBtn" data-i18n="page.ytdlpBtn" data-i18n-title="page.ytdlpBtnTitle"></button>
+      </div>
+      <p id="ytdlpHint" class="hint" hidden></p>
+    </div>
+
+    <div class="footer">
+      <button id="downloadSelected" class="primary" disabled></button>
+    </div>
+  </section>
+
+  <section id="tab-link" hidden>
+    <p class="info" data-i18n="link.info"></p>
+    <div class="linkbox">
+      <textarea id="linkInput" rows="6" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
+      <div class="ytdlp-row">
+        <select id="linkFormat" class="fmt" data-i18n-aria="page.format"></select>
+        <select id="linkQuality" class="qlt" data-i18n-aria="page.quality" data-i18n-title="page.quality">
+          <option value="best">best</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+        <button id="linkClear" data-i18n="link.clear" data-i18n-title="link.clearTitle"></button>
+      </div>
+      <p class="hint" id="linkHint" data-i18n="link.hint"></p>
+    </div>
+    <div class="footer">
+      <button id="linkBtn" class="primary" disabled></button>
+    </div>
+  </section>
+
+  <section id="tab-queue" hidden>
+    <div class="toolbar"><button id="cancelAll" data-i18n="queue.cancelAll"></button></div>
+    <div id="queueList" class="list"></div>
+  </section>
+
+  <section id="tab-history" hidden>
+    <div class="toolbar"><button id="clearHistory" data-i18n="history.clear"></button></div>
+    <div id="historyList" class="list"></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
