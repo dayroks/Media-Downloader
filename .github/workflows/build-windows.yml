@@ -1,4 +1,4 @@
-name: Build MediaDownloader (exe + zip)
+name: Build MediaDownloaderSetup.exe
 
 # Запуск: вручну (Actions -> Run workflow), при push у main, при PR
 # і при створенні тега виду v1.0.0 (тоді ще й публікується GitHub Release).
@@ -61,38 +61,7 @@ jobs:
             setup.py || exit /b 1
           if not exist dist\MediaDownloaderSetup.exe exit /b 1
 
-      - name: Пакування ZIP (exe + усі потрібні файли)
-        shell: pwsh
-        run: |
-          $root = "MediaDownloader"
-          New-Item -ItemType Directory -Path $root | Out-Null
-
-          # готовий інсталятор
-          Copy-Item installer/dist/MediaDownloaderSetup.exe $root/
-
-          # документація, розширення та хост (на випадок ручного встановлення)
-          Copy-Item README.md $root/
-          Copy-Item extension $root/extension -Recurse
-          Copy-Item native-host $root/native-host -Recurse
-
-          # вихідники інсталятора без результатів збірки
-          Copy-Item installer $root/installer -Recurse
-          foreach ($name in "build", "dist", ".buildenv", "__pycache__") {
-            Remove-Item "$root/installer/$name" -Recurse -Force -ErrorAction SilentlyContinue
-          }
-          Get-ChildItem $root -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
-
-          Compress-Archive -Path $root -DestinationPath MediaDownloader-windows.zip -Force
-          Get-Item MediaDownloader-windows.zip | Select-Object Name, Length
-
-      - name: Артефакт — ZIP-архів
-        uses: actions/upload-artifact@v4
-        with:
-          name: MediaDownloader-windows
-          path: MediaDownloader-windows.zip
-          if-no-files-found: error
-
-      - name: Артефакт — окремий exe
+      - name: Артефакт — exe
         uses: actions/upload-artifact@v4
         with:
           name: MediaDownloaderSetup
@@ -103,7 +72,5 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            MediaDownloader-windows.zip
-            installer/dist/MediaDownloaderSetup.exe
+          files: installer/dist/MediaDownloaderSetup.exe
           generate_release_notes: true
