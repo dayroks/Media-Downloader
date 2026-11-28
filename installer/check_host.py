@@ -5,6 +5,13 @@ import struct
 import subprocess
 import sys
 
+# Консоль Windows може бути в cp1252 — примусово виводимо в UTF-8
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 exe = sys.argv[1]
 proc = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
 msg = json.dumps({"action": "ping"}).encode("utf-8")
